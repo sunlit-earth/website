@@ -133,8 +133,8 @@
           <h3 class="os-title"><svg class="os-icon" aria-hidden="true"><use href="#icon-windows"/></svg>Windows</h3>
           <div class="files">
             {%- if files['windows-x86_64-installer'] %}
-            <a class="button primary" href="{{ files['windows-x86_64-installer'].url }}">Download installer <span class="size">{{ files['windows-x86_64-installer'].size }}</span></a>
-            <a class="button" href="{{ files['windows-x86_64'].url }}">Portable release (.zip) <span class="size">{{ files['windows-x86_64'].size }}</span></a>
+            <a class="button primary" href="{{ files['windows-x86_64-installer'].url }}"><span class="visually-hidden">Download </span>Installer <span class="size">{{ files['windows-x86_64-installer'].size }}</span></a>
+            <a class="button" href="{{ files['windows-x86_64'].url }}"><span class="visually-hidden">Download </span>Portable <span class="size">{{ files['windows-x86_64'].size }}</span></a>
             {%- else %}
             <a class="button primary" href="{{ files['windows-x86_64'].url }}">Download .zip <span class="size">{{ files['windows-x86_64'].size }}</span></a>
             {%- endif %}
