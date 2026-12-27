@@ -132,7 +132,12 @@
         <div class="os-info">
           <h3 class="os-title"><svg class="os-icon" aria-hidden="true"><use href="#icon-windows"/></svg>Windows</h3>
           <div class="files">
+            {%- if files['windows-x86_64-installer'] %}
+            <a class="button primary" href="{{ files['windows-x86_64-installer'].url }}">Download installer <span class="size">{{ files['windows-x86_64-installer'].size }}</span></a>
+            <a class="button" href="{{ files['windows-x86_64'].url }}">Portable release (.zip) <span class="size">{{ files['windows-x86_64'].size }}</span></a>
+            {%- else %}
             <a class="button primary" href="{{ files['windows-x86_64'].url }}">Download .zip <span class="size">{{ files['windows-x86_64'].size }}</span></a>
+            {%- endif %}
           </div>
           <p class="arch-note">For x86-64.</p>
           <p class="arch-note">Requires Windows 10 or later.</p>
@@ -147,7 +152,7 @@
           </div>
           <details>
             <summary>First start</summary>
-            <p>Unpack the zip file and run <code>sunlit-earth.exe</code>. On the first start, Windows might show a blue "Windows protected your PC" dialog with only a "Don't run" button. Click "More info", and a "Run anyway" button appears.</p>
+            <p>{% if files['windows-x86_64-installer'] %}Run the installer, no admin rights needed. If you prefer the portable release, unpack the zip file and run <code>sunlit-earth.exe</code>.{% else %}Unpack the zip file and run <code>sunlit-earth.exe</code>.{% endif %} On the first start, Windows might show a blue "Windows protected your PC" dialog with only a "Don't run" button. Click "More info", and a "Run anyway" button appears.</p>
           </details>
         </div>
         {%- set shot = section.extra.app.windows %}{% set variants = false %}

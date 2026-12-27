@@ -17,7 +17,7 @@ A push to `main` deploys it, and so does a `repository_dispatch` of type `releas
 | `static/site.css`, `static/site.js` | Styles, OS detection, the copy buttons and the image viewer |
 | `scripts/write-release-data.py` | Fetches the releases from the GitHub API and writes `data/releases.json`, the stable releases with their files (size as text and in bytes) for the download section and "What's new", and `static/releases/v1.json`, the update feed, with the highlights from `changes.toml` |
 
-Prereleases and drafts are left out. The script fails if the newest release lacks one of the seven archives, which include every archive the download section links to.
+Prereleases and drafts are left out. The script fails if the newest release lacks one of the seven archives, which include every archive the download section links to. The Windows installer, `sunlit-earth-<version>-windows-x86_64-setup.exe`, is optional: a release that has it gets the key `windows-x86_64-installer`, and the download section then offers it first, with the zip as the portable release.
 
 ## The update feed
 
