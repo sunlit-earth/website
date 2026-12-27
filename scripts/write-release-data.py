@@ -38,6 +38,7 @@ MONTHS = [
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 ARCHIVE_SUFFIX = re.compile(r"\.(zip|tar\.gz)$")
+INSTALLER_SUFFIX = "-setup.exe"
 
 
 class Refusal(Exception):
@@ -65,6 +66,13 @@ def size_text(size):
     return f"{rounded // 10}.{rounded % 10} MB"
 
 
+def file_key(name):
+    """The key of a release file, from its name without the "sunlit-earth-<version>-" in front."""
+    if name.endswith(INSTALLER_SUFFIX):
+        return name.removesuffix(INSTALLER_SUFFIX) + "-installer"
+    return ARCHIVE_SUFFIX.sub("", name, count=1)
+
+
 def site_release(api_release):
     version = api_release["tag_name"].removeprefix("v")
     date = api_release["published_at"][:10]
@@ -75,7 +83,7 @@ def site_release(api_release):
         name = asset["name"]
         if not name.startswith(prefix):
             continue
-        key = ARCHIVE_SUFFIX.sub("", name.removeprefix(prefix), count=1)
+        key = file_key(name.removeprefix(prefix))
         size = asset.get("size")
         if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
             raise Refusal(f"{version}: {key} has no size in bytes")

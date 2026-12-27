@@ -2,6 +2,15 @@
 # A release without an entry here shows only the link to its release notes.
 
 [[release]]
+version = "0.6.0"
+changes = [
+  { emoji = "🌑", text = "Solar eclipses: watch the Moon's shadow cross the Earth" },
+  { emoji = "🔭", text = "Full screen mode" },
+  { emoji = "🖼️", text = "Export the scene as a PNG or JPEG" },
+  { emoji = "🎮", text = "No wallpaper updates while a game or video is in full screen" },
+]
+
+[[release]]
 version = "0.5.0"
 changes = [
   { emoji = "🎛️", text = "Camera and time controls right in the preview" },
